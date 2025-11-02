@@ -1,0 +1,166 @@
+📘 Smart PDF Reader with Local LLaMA Assistant
+
+A privacy-first AI PDF Reader powered by Local LLaMA and RAG (Retrieval-Augmented Generation) —
+built with Streamlit for a smooth, minimal interface.
+
+Upload PDFs, read them comfortably, and chat with your local AI assistant to get accurate, context-based answers —
+💬 all processed completely offline.
+
+⚡ Key Features
+
+✅ Offline AI Assistant (LLaMA) — Runs fully on your machine, no internet required.
+✅ RAG-Powered Retrieval — Uses FAISS + SentenceTransformers for semantic search.
+✅ Multi-PDF Handling — Upload, view, and manage multiple documents easily.
+✅ Clean 3-Panel Layout —
+
+Left: File manager
+
+Center: PDF viewer
+
+Right: LLaMA-powered assistant
+✅ Animated Interactions —
+
+“📖 Reading PDF…” while ingesting
+
+“💭 Thinking…” while generating answers
+✅ Minimal UI — Smooth and distraction-free, designed for reading and querying.
+
+🧠 Tech Stack
+Component	Purpose
+Python 3.10+	Core runtime
+Streamlit	Web UI
+SentenceTransformers	Text embeddings (all-MiniLM-L6-v2)
+FAISS	Vector similarity search
+LLaMA (local model)	Offline text generation
+dotenv	Config management
+📁 Project Structure
+📦 Smart-PDF-Reader/
+│
+├── app.py                # Streamlit app (UI + logic)
+├── ingest.py             # PDF text extraction and chunking
+├── query.py              # RAG retrieval + LLaMA response generation
+├── index.faiss           # Vector index (auto-generated)
+├── index_meta.pkl        # Metadata for PDF chunks
+├── .env                  # Environment variables
+├── requirements.txt      # Python dependencies
+└── README.md             # Documentation
+
+⚙️ Setup Instructions
+1️⃣ Clone Repository
+git clone https://github.com/yourusername/smart-pdf-reader-llama.git
+cd smart-pdf-reader-llama
+
+2️⃣ Create Virtual Environment
+python -m venv venv
+venv\Scripts\activate       # (Windows)
+# or
+source venv/bin/activate    # (Mac/Linux)
+
+3️⃣ Install Requirements
+pip install -r requirements.txt
+
+4️⃣ Configure Environment
+
+Create a .env file:
+
+EMBEDDING_MODEL=all-MiniLM-L6-v2
+INDEX_PATH=index.faiss
+METADATA_PATH=index_meta.pkl
+TOP_K=4
+LLAMA_MODEL_PATH=C:/path/to/your/llama/model
+
+
+(You can modify LLAMA_MODEL_PATH to wherever your model is stored.)
+
+🚀 Run the App
+streamlit run app.py
+
+
+Then open in your browser:
+👉 http://localhost:8501
+
+🔍 How It Works (Internally)
+🧩 1. PDF Ingestion
+
+Extracts text from your uploaded PDFs.
+
+Splits into smaller, meaningful chunks.
+
+Converts each chunk to a vector using SentenceTransformers.
+
+Saves them to a FAISS index locally for fast retrieval.
+
+🧠 2. Query Processing
+
+Your question is converted to an embedding.
+
+FAISS searches for the most semantically relevant chunks.
+
+The context is passed to your local LLaMA model.
+
+💬 3. LLaMA Answer Generation
+
+LLaMA generates a concise, context-aware answer.
+
+Answers are cited with document source tags (e.g., [source-0 | doc.pdf | page:3]).
+
+🧩 RAG Pipeline Diagram
+[PDF Upload]
+      ↓
+[Text Extraction & Chunking]
+      ↓
+[SentenceTransformer Embeddings]
+      ↓
+[FAISS Index Storage]
+      ↓
+[User Query → Embedding]
+      ↓
+[Retrieve Top K Chunks]
+      ↓
+[LLaMA Generates Answer Using Context]
+      ↓
+[Assistant Displays Cited Response]
+
+🖼️ Interface Layout
+Section	Description
+📂 Left Sidebar	Manage and switch PDFs
+📄 Center Panel	Read PDFs in full preview
+🤖 Right Sidebar	Ask LLaMA your questions
+
+All elements are sticky to the top and bottom — zero wasted space.
+
+🔒 Privacy
+
+This app is 100% local —
+✔ No data leaves your machine
+✔ LLaMA runs locally
+✔ Documents are not uploaded anywhere
+
+Perfect for private notes, research, legal docs, or enterprise data.
+
+🧾 requirements.txt
+streamlit
+python-dotenv
+sentence-transformers
+faiss-cpu
+PyPDF2
+transformers
+torch
+
+
+If using LLaMA via Ollama, also add:
+
+ollama
+
+💡 Example Uses
+
+📘 Summarize research papers
+
+🧾 Ask questions about contracts or reports
+
+💼 Read & analyze resumes
+
+📚 Study guides and lecture notes
+
+🧮 Compare multiple technical documents
+
